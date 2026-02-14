@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CURP</title>
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">Inicio</a> | <a href="rfc.html">RFC</a> | <b>CURP</b> | <a
+            href="direccion.html">Dirección</a> | <a href="suma.html">Suma</a> | <a href="indeed.html">Indeed</a>
+    </nav>
+    <hr>
+    <h2>CURP</h2>
+    Nombre(s): <input type="text" id="cN"><br>
+    Primer Apellido: <input type="text" id="cP"><br>
+    Segundo Apellido: <input type="text" id="cS"><br>
+    Estado: <input type="text" id="cE"><br>
+    <button onclick="recolectar()">Recolectar Datos</button>
+    <p id="resCurp"></p>
+
+    <script>
+        function recolectar() {
+            let datos = {
+                nombre: document.getElementById("cN").value,
+                primerApellido: document.getElementById("cP").value,
+                segundoApellido: document.getElementById("cS").value,
+                estado: document.getElementById("cE").value
+            };
+            document.getElementById("resCurp").innerText = "Datos recolectados: " + datos.nombre + " " + datos.primerApellido;
+            console.log("CURP:", datos);
+        }
+    </script>
+</body>
+
+</html>

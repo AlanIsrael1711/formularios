@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Indeed</title>
+</head>
+
+<body>
+    <nav><a href="index.html">Inicio</a> | <a href="rfc.html">RFC</a> | <a href="curp.html">CURP</a> | <a
+            href="direccion.html">Dirección</a> | <a href="suma.html">Suma</a> | <b>Indeed</b></nav>
+    <hr>
+    <h2>Preguntas Indeed</h2>
+    ¿Qué lenguajes de programación conoces?<br><input type="text" id="i1"><br>
+    ¿Has trabajado en equipo en algún proyecto de programación?<br><input type="text" id="i2"><br>
+    ¿Cómo manejas la resolución de problemas en tu trabajo?<br><input type="text" id="i3"><br>
+    ¿Cómo te mantienes al día con las nuevas tendencias y tecnologías en programación?<br><input type="text" id="i4"><br>
+    ¿Tienes alguna experiencia con pruebas unitarias?<br><input type="text" id="i5"><br>
+    ¿Cómo controlas las versiones de tu código?<br><input type="text" id="i6"><br>
+    ¿Cómo manejas los errores en tu código?<br><input type="text" id="i7"><br>
+    ¿Puedes hablar sobre un proyecto en el que hayas trabajado y del que sientas más orgullo?<br><input type="text" id="i8"><br>
+    ¿Cuál es la característica que más valoras en un equipo de trabajo?<br><input type="text" id="i9"><br>
+    ¿Cómo manejas la presión o el estrés en el trabajo?<br><input type="text" id="i10"><br>
+    <button onclick="generarIndeed()">Generar JSON</button>
+    <p id="msg"></p>
+
+    <script>
+        function generarIndeed() {
+            let respuestas = {
+                lenguajes: document.getElementById("i1").value,
+                equipo: document.getElementById("i2").value,
+                problemas: document.getElementById("i3").value,
+                tecnologias: document.getElementById("i4").value,
+                unitarias: document.getElementById("i5").value,
+                versiones: document.getElementById("i6").value,
+                errores: document.getElementById("i7").value,
+                trabajo: document.getElementById("i8").value,
+                trabajoEquipo: document.getElementById("i9").value,
+                presion: document.getElementById("i10").value
+            };
+            console.log("JSON Indeed:", respuestas);
+            document.getElementById("msg").innerText = "Respuestas guardadas.";
+        }
+    </script>
+</body>
+
+</html>

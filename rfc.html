@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>RFC</title>
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">Inicio</a> | <b>RFC</b> | <a href="curp.html">CURP</a> | <a
+            href="direccion.html">Dirección</a> | <a href="suma.html">Suma</a> | <a href="indeed.html">Indeed</a>
+    </nav>
+    <hr>
+    <h2>RFC</h2>
+    Nombre(s): <input type="text" id="rfcN"><br>
+    Primer Apellido: <input type="text" id="rfcP"><br>
+    Segundo Apellido: <input type="text" id="rfcS"><br>
+    Fecha Nacimiento: <input type="date" id="rfcF"><br>
+    <button onclick="generar()">Generar RFC</button>
+    <h3>Resultado: <span id="resRFC"></span></h3>
+
+    <script>
+        function generar() {
+            let n = document.getElementById("rfcN").value.toUpperCase();
+            let p = document.getElementById("rfcP").value.toUpperCase();
+            let s = document.getElementById("rfcS").value.toUpperCase();
+            let f = document.getElementById("rfcF").value;
+            if (!f) return alert("Selecciona una fecha");
+
+            let rfc = p.substring(0, 2) + s.substring(0, 1) + n.substring(0, 1) + f.substring(2, 4) + f.substring(5, 7) + f.substring(8, 10);
+            document.getElementById("resRFC").innerText = rfc;
+
+            let objetoJson = {
+                nombre: n,
+                primerApellido: p,
+                segundoApellido: s,
+                fecha: f,
+                rfcGenerado: rfc
+            };
+            console.log("RFC:", objetoJson);
+        }
+    </script>
+</body>
+
+</html>
